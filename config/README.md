@@ -26,7 +26,7 @@
 
 ## レイヤー別の割り当て
 
-記載のないキーは通常のキー入力を引き継ぎます。キー表記は Kanata の表記で、`S-` は Shift、`C-` は Ctrl、`A-` は Alt を表します。
+記載のないキーは通常のキー入力を引き継ぎます。修飾キーを含む割り当ては、Ctrl、Shift、Alt を組み合わせて出力します。
 
 ### `base` — 通常入力
 
@@ -39,6 +39,7 @@
 | `q` | Shift + Tab |
 | `w` | Tab |
 | `e` | Esc |
+| `r` / `t` | Home / End |
 | `y` | F2 |
 | `u` | Page Up |
 | `o` | Backspace |
@@ -47,16 +48,19 @@
 | `h` / `j` / `k` / `l` | 左 / 下 / 上 / 右矢印 |
 | `;` | Enter |
 | `x` | Alt + F4 |
-| `n` / `m` | Home / End |
+| `v` / `b` | Shift + Home / End |
+| `n` / `m` / `,` / `.` | Shift + 左 / 下 / 上 / 右矢印 |
 
 ### `cmd2` — 編集・移動
 
 | キー | 動作 |
 | --- | --- |
 | `q` / `w` / `e` | Shift + Tab / Tab / Esc |
+| `r` / `t` | Ctrl + Home / End |
 | `y` | Ctrl + Y |
 | `u` | Ctrl + Page Up |
 | `i` | Ctrl + Shift + L |
+| `o` / `p` | Backspace / Delete |
 | `a` | Ctrl + A |
 | `s` | Ctrl + S |
 | `d` | Ctrl + Page Down |
@@ -64,7 +68,7 @@
 | `h` / `j` / `k` / `l` | Ctrl + 左 / 下 / 上 / 右矢印 |
 | `;` | Enter |
 | `z` / `x` / `c` / `v` | Ctrl + Z / X / C / V |
-| `n` / `m` | Ctrl + Home / End |
+| `n` | Ctrl + N |
 | `,` / `.` | Ctrl + `+` / `-` |
 
 ### `cmd3` — 選択範囲の移動
@@ -72,10 +76,10 @@
 | キー | 動作 |
 | --- | --- |
 | `q` / `w` / `e` | Shift + Tab / Tab / Esc |
+| `r` / `t` | Ctrl + Shift + Home / End |
 | `u` | Ctrl + Shift + Page Up |
 | `d` | Ctrl + Shift + Page Down |
 | `h` / `j` / `k` / `l` | Ctrl + Shift + 左 / 下 / 上 / 右矢印 |
-| `n` / `m` | Ctrl + Shift + Home / End |
 
 ### `num` — 数字・ファンクションキー
 
@@ -86,7 +90,7 @@
 | `z` / `x` / `c` | F3 / F2 / F1 |
 | `u` / `i` / `o` | 7 / 8 / 9 |
 | `j` / `k` / `l` | 4 / 5 / 6 |
-| `n` / `m` / `,` | 1 / 2 / 3 |
+| `n` / `m` / `,` / `.` | 0 / 1 / 2 / 3 |
 
 ### `win-switch` — ウィンドウ切り替え
 
@@ -97,7 +101,7 @@
 | `s` / `d` | Tab / Shift + Tab |
 | `u` / `i` / `o` | 7 / 8 / 9 |
 | `j` / `k` / `l` | 4 / 5 / 6 |
-| `n` / `m` / `,` | 1 / 2 / 3 |
+| `n` / `m` / `,` / `.` | 0 / 1 / 2 / 3 |
 
 ### `symbols` — 記号入力
 
@@ -113,7 +117,7 @@
 | `o` / `p` | Backspace / Delete |
 | `s` / `d` | `(` / `)` |
 | `f` | `"` |
-| `g` | `-` |
+| `h` | `$` |
 | `j` | `@` |
 | `k` | `_` |
 | `l` | `-` |

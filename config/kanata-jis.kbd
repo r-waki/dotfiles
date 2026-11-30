@@ -56,27 +56,27 @@
 (deflayer cmd1
 	_  _  _  _  _  _  _  _  _  _  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _  _  _  _  _
-	_  S-tab  tab  esc  _  _  f2  pgup  _  bspc  del  _  _  _
+	_  S-tab  tab  esc  home  end  f2  pgup  _  bspc  del  _  _  _
 	_  _  _  pgdn  _  _  left  down  up  right  ret  _  _
-	_  _  A-f4  _  _  _  home  end  _  _  _  _  _
+	_  _  A-f4  _  S-home  S-end  S-left  S-down  S-up  S-right  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _
 )
 
 (deflayer cmd2
 	_  _  _  _  _  _  _  _  _  _  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _  _  _  _  _
-	_  S-tab  tab  esc  _  _  C-y  C-pgup  C-S-l  _  _  _  _  _
+	_  S-tab  tab  esc  C-home C-end  C-y  C-pgup  C-S-l  bspc  del  _  _  _
 	_  C-a  C-s  C-pgdn  C-f  _  C-left  C-down  C-up  C-right  ret  _  _
-	_  C-z  C-x  C-c  C-v  _  C-home  C-end  C-+  C--  _  _  _
+	_  C-z  C-x  C-c  C-v  _  Ctrl-n  _  C-+  C--  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _
 )
 
 (deflayer cmd3
 	_  _  _  _  _  _  _  _  _  _  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _  _  _  _  _
-	_  S-tab  tab  esc  _  _  _  C-S-pgup  _  _  _  _  _  _
+	_  S-tab  tab  esc  C-S-home  C-S-end  _  C-S-pgup  _  _  _  _  _  _
 	_  _  _  C-S-pgdn  _  _  C-S-left  C-S-down  C-S-up  C-S-right  ret  _  _
-	_  _  _  _  _  _  C-S-home  C-S-end  _  _  _  _  _
+	_  _  _  _  _  _  _  _  _  _  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _
 )
 
@@ -85,7 +85,7 @@
 	_  _  _  _  _  _  _  _  _  _  _  _  _  _  _
 	_  f9  f8  f7  _  _  _  7  8  9  _  _  _  _
 	_  f6  f5  f4  _  _  _  4  5  6  _  _  _
-	_  f3  f2  f1  _  _  _  1  2  3  _  _  _
+	_  f3  f2  f1  _  _  0  1  2  3  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _
 )
 
@@ -94,7 +94,7 @@
 	_  _  _  _  _  _  _  _  _  _  _  _  _  _  _
 	_  _  _  _  _  _  _  7  8  9  _  _  _  _
 	_  _  tab  S-tab  _  _  _  4  5  6  _  _  _
-	_  _  _  _  _  _  _  1  2  3  _  _  _
+	_  _  _  _  _  _  0  1  2  3  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _
 )
 
@@ -102,7 +102,7 @@
 	_  _  _  _  _  _  _  _  _  _  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _  _  _  _  _
 	_  _  rbrc  bksl  S-7  _  _  apo  S-3  bspc  del  _  _  _
-	_  _  S-8  S-9  S-2  -  _  lbrc  S-ro  -  S-=  S-/  _
+	_  _  S-8  S-9  S-2  _  S-4  lbrc  S-ro  -  S-=  S-/  _
 	_  S-scln  -  S-apo  /  _  _  /  ro  S-yen  S-1  _  _
 	_  _  _  _  _  _  _  _  _  _  _
 )
