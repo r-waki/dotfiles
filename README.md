@@ -63,25 +63,32 @@ home-manager switch -b backup --flake .#r-waki@x86_64-linux
 
 ## AIエージェント用スキルの導入
 
-このリポジトリの `.agents/skills/` にあるスキルは、[Skills CLI](https://skills.sh/docs/cli) から各エージェントのユーザー環境へ導入できます。Node.js 22.20 以降を用意し、次を実行してください。
+スキルの正本はこのリポジトリの `.agents/skills/` に置き、Home Manager で `~/.agents/skills/` から参照できるようにします。`nix/modules/home/dotfiles.nix` が各スキルへのシンボリックリンクを作るため、新しいスキルを追加した後に Home Manager を適用してください。リンク先はリポジトリ内なので、変更はリポジトリで管理され、各エージェントからも同じ内容を参照できます。
+
+配布元から新しいスキルを追加する場合は、Node.js 22.20 以降を用意し、リポジトリのルートで Skills CLI を実行します。`-g` は付けずに実行するとプロジェクトに追加されます。
 
 ```bash
-npx skills add r-waki/dotfiles --all -g
+cd ~/dotfiles
+npx skills add <配布元> --skill <スキル名>
 ```
 
-`--all` はリポジトリ内の全スキルを全対応エージェントに追加し、`-g` はプロジェクト単位ではなくユーザー単位で導入します。GitHub CopilotとClaude Codeだけに導入する場合は、対象エージェントを指定します。
+すでに `npx skills add ... -g` で端末のグローバル領域に追加したスキルを管理する場合は、そのスキルのフォルダー全体を `.agents/skills/<スキル名>/` に移動してください。`SKILL.md` だけでなく `scripts/` や `references/` などの関連ファイルも含めます。移動元がほかのエージェントから参照されている場合があるため、移動前にパスを確認し、以後はリポジトリ側を編集してください。グローバル導入しただけでは、このリポジトリには反映されません。
+
+新しいスキルを追加したら README の「管理しているスキル」にも記載し、Home Manager を適用します。
 
 ```bash
-npx skills add r-waki/dotfiles --skill '*' -g -a github-copilot -a claude-code
+home-manager switch -b backup --flake .#r-waki@x86_64-linux
 ```
 
-導入状況は次のコマンドで確認できます。
+macOS では flake の指定を `.#r-waki@aarch64-darwin` にしてください。適用後、スキルは `~/.agents/skills/<スキル名>` から使えます。以前に同じ名前のスキルをグローバル導入している場合、リンク先が競合することがあります。適用前に既存の `~/.agents/skills/<スキル名>` を確認し、必要な内容を退避してから適用してください。
+
+登録状況は Skills CLI でも確認できます。
 
 ```bash
 npx skills list -g
 ```
 
-この操作は `.agents/` 全体をコピーするのではなく、CLIが検出したスキルを各エージェントから使えるように登録します。導入先やリンク方式を選びたい場合は `--all` を外して実行し、CLIの案内に従ってください。導入したスキルを更新するには `npx skills update -g` を実行します。
+このリポジトリで管理するスキルは、グローバルに別途 `npx skills add ... -g` して更新するのではなく、`.agents/skills/` の内容を更新してください。配布元から更新を取り込む場合は、リポジトリ内で Skills CLI を使って更新し、差分を確認してコミットします。
 
 ### 管理しているスキル
 
