@@ -27,8 +27,10 @@
 	;; ホームポジション: タップで文字、ホールドでcmd1レイヤー
 	s_cmd1 (tap-hold $tap-time $hold-time s (layer-while-held cmd1))
 	l_cmd1 (tap-hold $tap-time $hold-time l (layer-while-held cmd1))
-	d_cmd2 (tap-hold $tap-time $hold-time d (layer-while-held cmd2))
-	k_cmd2 (tap-hold $tap-time $hold-time k (layer-while-held cmd2))
+	d_ctrl_cmd (tap-hold $tap-time $hold-time d (layer-while-held ctrl_cmd))
+	k_ctrl_cmd (tap-hold $tap-time $hold-time k (layer-while-held ctrl_cmd))
+	muhenkan_shift_cmd (tap-hold $tap-time $hold-time muhenkan (layer-while-held shift_cmd))
+	henkan_shift_cmd (tap-hold $tap-time $hold-time henkan (layer-while-held shift_cmd))
 	a_num (tap-hold $tap-time $hold-time a (layer-while-held num))
 	scln_num (tap-hold $tap-time $hold-time scln (layer-while-held num))
     f_symbols (tap-hold $tap-time $hold-time f (layer-while-held symbols))
@@ -48,8 +50,8 @@
 
 ;; 同時押しでレイヤーを切り替え
 (defchordsv2
-	(s d) (layer-while-held cmd3) 50 all-released (cmd1 cmd2 cmd3 win-switch)
-	(k l) (layer-while-held cmd3) 50 all-released (cmd1 cmd2 cmd3 win-switch)
+	(s d) (layer-while-held ctrl_shift_cmd) 50 all-released (cmd1 ctrl_cmd shift_cmd ctrl_shift_cmd win-switch)
+	(k l) (layer-while-held ctrl_shift_cmd) 50 all-released (cmd1 ctrl_cmd shift_cmd ctrl_shift_cmd win-switch)
 )
 
 
@@ -57,9 +59,9 @@
 	_  _  _  _  _  _  _  _  _  _  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _  _  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _  _  _  _
-	_  @a_num  @s_cmd1  @d_cmd2  @f_symbols  _  _  @j_symbols  @k_cmd2  @l_cmd1  @scln_num  _  _
+	_  @a_num  @s_cmd1  @d_ctrl_cmd  @f_symbols  _  _  @j_symbols  @k_ctrl_cmd  @l_cmd1  @scln_num  _  _
 	_  _  _  _  @v_alt  _  @n_alt  _  _  _  _  _  _
-	_  _  _  _  @spc_mouse  _  _  _  _  _  _
+	_  _  _  @muhenkan_shift_cmd  @spc_mouse  @henkan_shift_cmd  _  _  _  _  _
 )
 
 
@@ -68,11 +70,11 @@
 	_  _  _  _  _  _  _  _  _  _  _  _  _  _  _
 	_  S-tab  tab  esc  home  end  f2  pgup  _  bspc  del  _  _  _
 	_  _  _  pgdn  _  _  left  down  up  right  ret  _  _
-	_  _  A-f4  _  S-home  S-end  S-left  S-down  S-up  S-right  _  _  _
+	_  C-f4  A-f4  A-down  _  _  _  _  _  _  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _
 )
 
-(deflayer cmd2
+(deflayer ctrl_cmd
 	_  _  _  _  _  _  _  _  _  _  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _  _  _  _  _
 	_  S-tab  tab  esc  C-home C-end  C-y  C-pgup  C-S-l  bspc  del  _  _  _
@@ -81,7 +83,18 @@
 	_  _  _  _  _  _  _  _  _  _  _
 )
 
-(deflayer cmd3
+(deflayer shift_cmd
+	_  _  _  _  _  _  _  _  _  _  _  _  _
+	_  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+	_  S-tab  tab  esc  S-home  S-end  _  S-pgup  _  bspc  del  _  _  _
+	_  _  _  S-pgdn  _  _  S-left  S-down  S-up  S-right  ret  _  _
+	_  _  _  _  _  _  _  _  _  _  _  _  _
+	_  _  _  _  _  _  _  _  _  _  _
+)
+
+
+
+(deflayer ctrl_shift_cmd
 	_  _  _  _  _  _  _  _  _  _  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _  _  _  _  _
 	_  S-tab  tab  esc  C-S-home  C-S-end  _  C-S-pgup  _  _  _  _  _  _
