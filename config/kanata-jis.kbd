@@ -19,6 +19,7 @@
 ;; 複数の tap-hold キーを続けて押したとき、後から押したキーの判定時間もすぐに開始する
 (defcfg
 	concurrent-tap-hold yes
+	movemouse-smooth-diagonals yes
 )
 
 ;; レイヤー切り替え定義
@@ -30,10 +31,19 @@
 	k_cmd2 (tap-hold $tap-time $hold-time k (layer-while-held cmd2))
 	a_num (tap-hold $tap-time $hold-time a (layer-while-held num))
 	scln_num (tap-hold $tap-time $hold-time scln (layer-while-held num))
-  f_symbols (tap-hold $tap-time $hold-time f (layer-while-held symbols))
-  j_symbols (tap-hold $tap-time $hold-time j (layer-while-held symbols))
+    f_symbols (tap-hold $tap-time $hold-time f (layer-while-held symbols))
+    j_symbols (tap-hold $tap-time $hold-time j (layer-while-held symbols))
 	n_alt (tap-hold $tap-time $hold-time n (multi lalt (layer-while-held win-switch)))
 	v_alt (tap-hold $tap-time $hold-time v (multi lalt (layer-while-held win-switch)))
+    spc_mouse (tap-hold $tap-time $hold-time spc (layer-while-held mouse))
+    mouse_up (movemouse-up 1 1)
+    mouse_left (movemouse-left 1 1)
+    mouse_down (movemouse-down 1 1)
+    mouse_right (movemouse-right 1 1)
+    mouse_up_left (multi @mouse_up @mouse_left)
+    mouse_up_right (multi @mouse_up @mouse_right)
+    mouse_down_left (multi @mouse_down @mouse_left)
+    mouse_down_right (multi @mouse_down @mouse_right)
 )
 
 ;; 同時押しでレイヤーを切り替え
@@ -49,7 +59,7 @@
 	_  _  _  _  _  _  _  _  _  _  _  _  _  _
 	_  @a_num  @s_cmd1  @d_cmd2  @f_symbols  _  _  @j_symbols  @k_cmd2  @l_cmd1  @scln_num  _  _
 	_  _  _  _  @v_alt  _  @n_alt  _  _  _  _  _  _
-	_  _  _  _  _  _  _  _  _  _  _
+	_  _  _  _  @spc_mouse  _  _  _  _  _  _
 )
 
 
@@ -100,10 +110,21 @@
 
 (deflayer symbols
 	_  _  _  _  _  _  _  _  _  _  _  _  _
-	_  _  _  _  _  _  _  _  _  _  _  _  _  _  _
-	_  S-lbrc  S-comm  S-dot  -  S-yen  S-4  S-8  S-rbrc  S-bksl  del  lbrc  _  _
+	_  _  _  _  _  _  _  rbrc  bksl  _  _  _  _  _  _
+	_  S-lbrc  S-comm  S-.  -  S-yen  S-4  S-8  S-rbrc  S-bksl  del  lbrc  _  _
 	_  S-1  S-apo  /  S--  S-6  S-3  S-8  S-9  S-2  S-7  apo  _
-	_  S-=  S-scln  rbrc  bksl  S-5  lbrc  apo  _  _  S-/  _  _
+	_  S-=  S-scln  S-ro S-/   S-5  lbrc  apo  _  _  _  _  _
+	_  _  _  _  _  _  _  _  _  _  _
+)
+
+
+(deflayer mouse
+
+	_  _  _  _  _  _  _  _  _  _  _  _  _
+	_  _  _  _  _  _  _  _  _  _  _  _  _  _  _
+	_  _  _  _  _  _  _  @mouse_up_left  @mouse_up  @mouse_up_right  _  _  _  _
+	_  _  _  _  _  _  _  @mouse_left  @mouse_down  @mouse_right  _  _  _
+	_  _  _  _  _  _  mrgt  @mouse_down_left  mlft  @mouse_down_right  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _
 )
 
