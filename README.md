@@ -1,18 +1,83 @@
 # dotfiles
 
-このリポジトリは、`nix` と `home-manager` でユーザー環境を宣言的に管理するための設定集です。  
+このリポジトリは、Nix / Home Manager と Windows のユーザー環境を管理するための設定集です。
 `bash` / `zsh` / `tmux` / `nvim` の設定と、よく使うツール類をひとまとめにしています。
 
 ## 設計思想
 
 - **設定はすべてコードで管理する**
   - 手で書き換えるより、リポジトリを更新して再適用する。
-- **Home Manager をユーザー環境の単一ソースにする**
+- **WSL・macOS の設定は Home Manager で管理する**
   - シェル設定、dotfiles、パッケージを `nix/modules/home` に集約する。
 - **再現性を重視する**
   - `flake.nix` で `nixpkgs` と `home-manager` の組み合わせを固定する。
 - **必要なものだけを入れる**
   - `home.packages` に入れたものだけを端末から使えるようにする。
+
+## Windows のセットアップ
+
+Windows の通常権限の PowerShell で実行します。WSL の設定には影響しません。
+
+### 1. Scoop をインストールする
+
+既に Scoop が使える場合は、この手順を飛ばしてください。ネットワーク接続と Windows PowerShell 5.1 または PowerShell が必要です。実行ポリシーを確認します。
+
+```powershell
+Get-ExecutionPolicy -List
+```
+
+必要な場合は、現在のユーザーの実行ポリシーを変更します。
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+組織のポリシーが優先される場合は、管理者に確認してください。次のコマンドはネットワークから Scoop のインストーラーを取得して実行します。詳しくは [Scoop の公式手順](https://github.com/ScoopInstaller/Install#installation)を参照してください。
+
+```powershell
+irm get.scoop.sh | iex
+scoop --version
+```
+
+### 2. Git をインストールする
+
+`git --version` で既存の Git が使えるか確認します。Git がない場合は Scoop でインストールします。
+
+```powershell
+scoop install git
+git --version
+```
+
+認識されない場合は PowerShell を開き直して確認してください。別の方法でインストールした Git が使える場合、置き換える必要はありません。
+
+### 3. dotfiles を取得する
+
+```powershell
+git clone https://github.com/r-waki/dotfiles.git "$HOME\dotfiles"
+Set-Location "$HOME\dotfiles"
+git status
+```
+
+公開リポジトリの HTTPS による clone には、Git のユーザー名・メールアドレスの設定は不要です。`$HOME\dotfiles` が既に存在する場合は、その内容を確認してから操作してください。
+
+### 4. Git のユーザー設定を適用する
+
+まず変更内容を確認し、問題がなければ適用します。
+
+```powershell
+.\win\setup.ps1 -WhatIf
+.\win\setup.ps1
+```
+
+スクリプトは `user.name`、`user.email`、`gpg.format`、`alias.new-branch`、`alias.unstage` を Home Manager の設定と同じ値で Git のグローバル設定に追加します。既に同じ値があれば変更しません。異なる値や複数の値があれば何も変更せず停止します。既存値を確認し、解消してから再実行してください。
+
+```powershell
+git config --global --list --show-origin
+```
+
+リポジトリ単位などの設定がグローバル設定より優先される場合があります。署名形式の設定だけではコミット署名は有効にならず、GPG や署名鍵の準備も行いません。`new-branch` は既存の `branch -b` をそのまま引き継いでいますが、`git branch` に `-b` オプションはないため、利用するには別途修正が必要です。
+
+Git の認証情報や署名鍵はこのスクリプトで管理しません。Kanata のインストールや設定配置も対象外です。設定の配置先は、Windows 側の Kanata の起動方法を確認してから決めてください。
 
 ## 新規端末での Nix / Home Manager 導入
 
