@@ -49,9 +49,7 @@
 | `d` | Page Down |
 | `h` / `j` / `k` / `l` | 左 / 下 / 上 / 右矢印 |
 | `;` | Enter |
-| `x` | Alt + F4 |
-| `v` / `b` | Shift + Home / End |
-| `n` / `m` / `,` / `.` | Shift + 左 / 下 / 上 / 右矢印 |
+| `z` / `x` / `c` | Ctrl + F4 / Alt + F4 / Alt + 下矢印 |
 
 ### `ctrl-cmd` — 編集・移動
 
@@ -68,7 +66,7 @@
 | `d` | Ctrl + Page Down |
 | `f` | Ctrl + F |
 | `h` / `j` / `k` / `l` | Ctrl + 左 / 下 / 上 / 右矢印 |
-| `;` | Enter |
+| `;` | Ctrl + Enter |
 | `z` / `x` / `c` / `v` | Ctrl + Z / X / C / V |
 | `n` | Ctrl + N |
 | `,` / `.` | Ctrl + `+` / `-` |
@@ -82,6 +80,7 @@
 | `u` | Ctrl + Shift + Page Up |
 | `d` | Ctrl + Shift + Page Down |
 | `h` / `j` / `k` / `l` | Ctrl + Shift + 左 / 下 / 上 / 右矢印 |
+| `;` | Enter |
 
 ### `shift_cmd` — Shift付き操作
 
@@ -144,5 +143,36 @@ Space を長押ししている間に使います。移動キーは押してい�
 | `u` / `i` / `o` | 左上 / 上 / 右上へ移動 |
 | `j` / `k` / `l` | 左 / 下 / 右へ移動 |
 | `m` / `.` | 左下 / 右下へ移動 |
-| `h` | 左クリック |
+| `,` | 左クリック |
 | `n` | 右クリック |
+
+![keymap](./my_keymap.svg)
+
+## keymap-drawerでの可視化
+
+[変換スクリプト](../../scripts/kanata_to_qmk.py)は、このリポジトリの `defsrc` に対応した79キーのJIS配列を対象に、標準ライブラリのみで次のファイルを生成します。次のコマンドはリポジトリのルートから実行してください。
+
+```sh
+python3 scripts/kanata_to_qmk.py
+```
+
+- [kanata-keymap.json](./kanata-keymap.json): QMK形式のレイヤー定義
+- [kanata-layout.json](./kanata-layout.json): JIS物理配列の位置・幅を示すQMK形式のレイアウト定義
+- [kanata-combos.yaml](./kanata-combos.yaml): 同時押しを図に追加するためのYAML断片
+
+Kanata設定を変更したら、同じコマンドで3ファイルを再生成してください。入力ファイルと出力先を変えたい場合は、`python3 scripts/kanata_to_qmk.py --help` を参照してください。対応していないキーやアクション、想定外の `defsrc` はエラーになります。
+
+### サイトでの表示
+
+1. [keymap-drawer](https://keymap-drawer.streamlit.app/) を開き、右側の「Layout override」で `kanata-layout.json` を読み込みます。
+2. 左側の「Parse from QMK keymap」で `kanata-keymap.json` を読み込み、「Parse!」を押します。
+3. 同時押しも表示する場合は、`kanata-combos.yaml` の内容を左側のKeymap YAMLの末尾に貼り付けます。
+
+サイトではレイヤー名が `L0`、`L1` のように表示されます。番号と元のレイヤー名の対応は、スクリプト実行時の `Layer names` を参照してください。無変換・変換・かな・ろ・円キーはそれぞれ `INT5`・`INT4`・`INT2`・`INT1`・`INT3` と表示されます。
+
+### 表示上の制約
+
+- 生成したキーマップは**可視化用**であり、QMKファームウェアのビルドやKanata設定の代替には使えません。マウス移動には図示用の独自ラベルを使っています。
+- 長押しはQMKの `LT` で近似します。判定時間や判定方式、`v` / `n` 長押し時に同時に押されるAltは図に反映されません。
+- 同時押しは別のYAML断片として表します。判定時間やキーを離す順序は図に反映されず、レイヤーの重なり方によっては有効条件も実際と異なる場合があります。
+- 物理配列の位置・キー幅は概略です。EnterキーのL字形状など、実機の形状を厳密には再現していません。また記号はOSのJIS配列に依存するため、図はキーコードと修飾キーを表示します。
