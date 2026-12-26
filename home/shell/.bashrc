@@ -98,7 +98,9 @@ if command -v tmux &>/dev/null && [ -z "$TMUX" ]; then
 fi
 
 # starshipの起動
-eval "$(starship init bash)"
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init bash)"
+fi
 
 # fzfでGitブランチを選択
 if command -v fzf >/dev/null 2>&1; then

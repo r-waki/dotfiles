@@ -5,7 +5,7 @@ Windowsを新しい端末にセットアップする手順です。GitとScoop�
 ## 前提
 
 - インターネットに接続できること
-- PowerShell 5.1以降を使えること
+- PowerShell 7以降を使えること
 - dotfilesを配置する場所を決めていること(以下では`$HOME\dotfiles`を使います)
 
 ## 1. Scoopをインストールする
@@ -27,6 +27,7 @@ Scoopをインストールします。
 ```powershell
 irm get.scoop.sh | iex
 scoop --version
+pwsh --version
 ```
 
 ## 2. Gitをインストールする
@@ -54,7 +55,21 @@ git status
 
 Scoopのバケットとパッケージは`platforms/windows/scoopfile.json`に定義しています。
 
-## 5. 設定ファイルをリンクする
+## 5. 既存のGit設定を移行する
+
+既存の`$HOME\.gitconfig`がある場合は、内容をローカル設定へ退避してからリンクを作成します。既存の`$HOME\.gitconfig_local`がある場合は、上書きせず内容を確認してください。
+
+```powershell
+if (Test-Path "$HOME\.gitconfig") {
+    if (Test-Path "$HOME\.gitconfig_local") {
+        throw "$HOME\.gitconfig_local already exists. Merge the files manually."
+    }
+    Copy-Item "$HOME\.gitconfig" "$HOME\.gitconfig_local"
+    Remove-Item "$HOME\.gitconfig"
+}
+```
+
+## 6. 設定ファイルをリンクする
 
 ```powershell
 .\platforms\windows\link.ps1 -WhatIf
@@ -65,7 +80,7 @@ PowerShellのプロファイルには、Scoopで導入した`posh-git`と`oh-my-
 
 既存のファイルは上書きしません。必要なファイルを退避してから再実行してください。シンボリックリンクの作成には、Windowsの開発者モードを有効にするか、管理者権限が必要な場合があります。
 
-## 6. Gitのローカル設定を作成する
+## 7. Gitのローカル設定を作成する
 
 実際の名前と、GitHubのnoreplyアドレスまたは公開してよいメールアドレスを指定します。
 
