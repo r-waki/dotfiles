@@ -99,3 +99,12 @@ fi
 
 # starshipの起動
 eval "$(starship init bash)"
+
+# fzfでGitブランチを選択
+if command -v fzf >/dev/null 2>&1; then
+  fbr() {
+    local branch
+    branch=$(git branch --format='%(refname:short)' | fzf --height 40% --reverse) || return
+    [ -n "$branch" ] && git switch -- "$branch"
+  }
+fi
