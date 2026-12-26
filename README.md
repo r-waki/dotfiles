@@ -138,10 +138,13 @@ npx skills list -g
 ## このリポジトリの構成
 
 - `platforms/macos/`: macOSのパッケージとStow適用
+- `platforms/common/`: macOS・Ubuntu・Arch Linux共通のStow適用
 - `platforms/ubuntu/`: Ubuntuのパッケージ導入
 - `platforms/arch/`: Arch Linuxのパッケージ導入
 - `platforms/windows/`: Windowsのパッケージとリンク処理
-- `home/`: GNU Stow用の各設定パッケージ
+- `home/shell/`: bash、zsh、PowerShellなどのシェル設定
+- `home/terminal/`: ターミナル設定
+- `home/config/`: Git、Neovim、GlazeWMなどのアプリケーション設定
 - `config/kanata/`: Kanataの設定、生成物、変換処理、テスト
 - `config/kanata/scripts/`: Kanata設定の変換スクリプト
 - `config/kanata/tests/`: Kanata変換スクリプトのテスト

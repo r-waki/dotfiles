@@ -29,5 +29,6 @@ link_skill_directory() {
     printf 'Linked: %s -> %s\n' "$target" "$source"
 }
 
-stow --dir="$repo/home" --target="$HOME" --restow shell terminal nvim
+stow --dir="$repo/home" --target="$HOME" --restow --ignore='^powershell$' shell terminal
+stow --dir="$repo/home/config" --target="$HOME" --restow git nvim
 link_skill_directory "$repo/.agents/skills" "$HOME/.agents/skills"

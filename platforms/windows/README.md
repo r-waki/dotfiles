@@ -46,16 +46,7 @@ Set-Location "$HOME\dotfiles"
 git status
 ```
 
-## 4. Gitのユーザー設定を適用する
-
-```powershell
-.\platforms\windows\setup.ps1 -WhatIf
-.\platforms\windows\setup.ps1
-```
-
-既存のGit設定と異なる値がある場合、スクリプトは設定を変更せず停止します。既存値を確認してから再実行してください。
-
-## 5. パッケージを導入する
+## 4. パッケージを導入する
 
 ```powershell
 .\platforms\windows\install.ps1
@@ -63,11 +54,23 @@ git status
 
 Scoopのバケットとパッケージは`platforms/windows/scoopfile.json`に定義しています。
 
-## 6. 設定ファイルをリンクする
+## 5. 設定ファイルをリンクする
 
 ```powershell
 .\platforms\windows\link.ps1 -WhatIf
 .\platforms\windows\link.ps1
 ```
 
+PowerShellのプロファイルには、Scoopで導入した`posh-git`と`oh-my-posh`の初期化処理も含まれます。GlazeWMの設定も`$HOME\.glzr\glazewm\config.yaml`へリンクされます。リンク後に新しいPowerShellを起動してください。
+
 既存のファイルは上書きしません。必要なファイルを退避してから再実行してください。シンボリックリンクの作成には、Windowsの開発者モードを有効にするか、管理者権限が必要な場合があります。
+
+## 6. Gitのローカル設定を作成する
+
+実際の名前と、GitHubのnoreplyアドレスまたは公開してよいメールアドレスを指定します。
+
+```powershell
+.\platforms\windows\setup.ps1 -UserName "Your Name" -UserEmail "your-email@example.com"
+```
+
+確認だけ行う場合は`-WhatIf`を付けます。設定は`$HOME\.gitconfig_local`に保存され、dotfilesには含まれません。既存の設定と異なる場合、スクリプトは停止して上書きしません。

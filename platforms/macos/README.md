@@ -43,12 +43,23 @@ git status
 
 ```bash
 brew bundle --file ./platforms/macos/Brewfile
-sh platforms/macos/stow.sh
+sh platforms/common/stow.sh
 ```
 
 `Brewfile`にはHomebrewで導入するパッケージとGNU Stowを定義しています。Stowは設定ファイルをホームディレクトリへリンクします。
 
-## 6. 反映を確認する
+## 6. Gitのローカル設定を作成する
+
+実際の名前と、GitHubのnoreplyアドレスまたは公開してよいメールアドレスを入力します。
+
+```bash
+git config --file "$HOME/.gitconfig_local" user.name "Your Name"
+git config --file "$HOME/.gitconfig_local" user.email "your-email@example.com"
+```
+
+このファイルはdotfilesに含めず、端末ごとに管理します。
+
+## 7. 反映を確認する
 
 新しいシェルを開くか、設定を読み込み直します。
 
@@ -56,4 +67,4 @@ sh platforms/macos/stow.sh
 source ~/.zshrc
 ```
 
-既存のファイルがある場合、リンク処理は上書きせず停止します。必要なファイルを退避してから、`sh platforms/macos/stow.sh`を再実行してください。
+既存のファイルがある場合、リンク処理は上書きせず停止します。必要なファイルを退避してから、`sh platforms/common/stow.sh`を再実行してください。

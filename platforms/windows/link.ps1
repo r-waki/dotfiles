@@ -10,12 +10,10 @@ if ($env:OS -ne 'Windows_NT') {
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 
 $links = @(
-    @{ RelativePath = '.bashrc'; Source = 'home\shell\.bashrc' }
-    @{ RelativePath = '.bash_aliases'; Source = 'home\shell\.bash_aliases' }
-    @{ RelativePath = '.zshrc'; Source = 'home\shell\.zshrc' }
-    @{ RelativePath = '.tmux.conf'; Source = 'home\terminal\.tmux.conf' }
-    @{ RelativePath = '.config\starship.toml'; Source = 'home\terminal\.config\starship.toml' }
-    @{ RelativePath = '.config\nvim'; Source = 'home\nvim\.config\nvim' }
+    @{ RelativePath = '.config\nvim'; Source = 'home\config\nvim\.config\nvim' }
+    @{ RelativePath = '.gitconfig'; Source = 'home\config\git\.gitconfig' }
+    @{ RelativePath = 'Documents\PowerShell\Microsoft.PowerShell_profile.ps1'; Source = 'home\shell\powershell\Microsoft.PowerShell_profile.ps1' }
+    @{ RelativePath = '.glzr\glazewm\config.yaml'; Source = 'home\config\glazewm\.glzr\glazewm\config.yaml' }
     @{ RelativePath = '.agents\skills'; Source = '.agents\skills' }
 )
 

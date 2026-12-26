@@ -1,0 +1,9 @@
+[include]
+    path = ~/.gitconfig_local
+
+[gpg]
+    format = openpgp
+
+[alias]
+    new-branch = branch -b
+    unstage = reset -q HEAD --

@@ -1,21 +1,256 @@
 {
-  "apps": [
-    "curl",
-    "git",
-    "tig",
-    "fd",
-    "fzf",
-    "vscode",
-    "neovim",
-    "gcc",
-    "ripgrep",
-    "zsh",
-    "starship",
-    "nodejs",
-    "zellij"
-  ],
-  "buckets": [
-    "main",
-    "extras"
-  ]
+    "buckets": [
+        {
+            "Name": "main",
+            "Source": "https://github.com/ScoopInstaller/Main",
+            "Updated": "2026-12-26T09:39:54+09:00",
+            "Manifests": 1764
+        },
+        {
+            "Name": "extras",
+            "Source": "https://github.com/ScoopInstaller/Extras",
+            "Updated": "2026-12-26T09:39:17+09:00",
+            "Manifests": 2482
+        }
+    ],
+    "apps": [
+        {
+            "Name": "7zip",
+            "Version": "26.06",
+            "Source": "main",
+            "Updated": "2026-12-13T17:28:28.694724+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "bitwarden",
+            "Version": "2026.11.2",
+            "Source": "extras",
+            "Updated": "2026-12-20T18:46:46.1461582+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "copilot-cli",
+            "Version": "1.0.129",
+            "Source": "main",
+            "Updated": "2026-12-20T18:47:07.3556921+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "curl",
+            "Version": "8.24.0_2",
+            "Source": "main",
+            "Updated": "2026-12-20T18:47:10.5635497+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "dark",
+            "Version": "3.14.1",
+            "Source": "main",
+            "Updated": "2025-04-26T16:06:15.8415783+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "dbeaver",
+            "Version": "26.3.0",
+            "Source": "extras",
+            "Updated": "2026-12-13T17:28:57.7422744+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "ffmpeg",
+            "Version": "9.1",
+            "Source": "main",
+            "Updated": "2026-12-13T17:29:06.3502838+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "figma",
+            "Version": "126.13.7",
+            "Source": "extras",
+            "Updated": "2026-12-20T18:47:28.3946359+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "flow-launcher",
+            "Version": "2.1.4",
+            "Source": "extras",
+            "Updated": "2026-12-13T17:35:16.9374848+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "fork",
+            "Version": "2.25.0",
+            "Source": "extras",
+            "Updated": "2026-12-13T17:29:21.4962887+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "fzf",
+            "Version": "0.76.0",
+            "Source": "main",
+            "Updated": "2026-12-20T18:47:29.4722616+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "ghq",
+            "Version": "1.12.0",
+            "Source": "main",
+            "Updated": "2026-12-13T17:28:13.1635964+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "git",
+            "Version": "2.56.1.2",
+            "Source": "main",
+            "Updated": "2026-12-13T17:29:46.916403+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "glazewm",
+            "Version": "3.10.1",
+            "Source": "extras",
+            "Updated": "2026-04-12T10:56:36.3203167+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "innounp",
+            "Version": "2.72.0",
+            "Source": "main",
+            "Updated": "2026-12-13T17:29:47.3296587+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "jq",
+            "Version": "1.8.2",
+            "Source": "main",
+            "Updated": "2026-06-27T11:38:56.7120249+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "kanata",
+            "Version": "1.13.0",
+            "Source": "extras",
+            "Updated": "2026-12-20T18:47:31.2585815+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "neovim",
+            "Version": "0.13.0",
+            "Source": "main",
+            "Updated": "2026-12-13T17:29:55.8174011+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "nuget",
+            "Version": "8.0.1",
+            "Source": "main",
+            "Updated": "2026-12-13T17:29:56.4294471+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "oh-my-posh",
+            "Version": "33.4.2",
+            "Source": "main",
+            "Updated": "2026-12-13T17:29:58.6547644+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "posh-git",
+            "Version": "1.1.0",
+            "Source": "extras",
+            "Updated": "2025-05-06T11:23:41.3600202+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "python",
+            "Version": "3.15.3",
+            "Source": "main",
+            "Updated": "2026-12-13T17:30:36.9299234+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "ripgrep",
+            "Version": "16.0.0",
+            "Source": "main",
+            "Updated": "2026-12-13T17:28:12.4176654+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "screentogif",
+            "Version": "2.43.2",
+            "Source": "extras",
+            "Updated": "2026-10-11T14:04:17.8693946+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "sudo",
+            "Version": "0.2020.01.26",
+            "Source": "main",
+            "Updated": "2021-12-20T17:16:48.7995024+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "terminal-icons",
+            "Version": "0.11.0",
+            "Source": "extras",
+            "Updated": "2023-07-23T12:23:22.1312533+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "tldr",
+            "Version": "0.6.1",
+            "Source": "main",
+            "Updated": "2025-05-25T23:48:29.8606341+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "vscode",
+            "Version": "1.151.1",
+            "Source": "extras",
+            "Updated": "2026-12-20T18:48:22.9149131+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "wezterm",
+            "Version": "20240203-110809-5046fc22",
+            "Source": "extras",
+            "Updated": "2026-04-05T11:11:01.568801+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "whkd",
+            "Version": "0.2.10",
+            "Source": "extras",
+            "Updated": "2025-10-05T16:26:05.1119055+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "winc",
+            "Version": "0.3.1030",
+            "Source": "extras",
+            "Updated": "2026-12-26T13:00:05.988398+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "windows-terminal",
+            "Version": "1.25.3131.0",
+            "Source": "extras",
+            "Updated": "2026-12-13T17:31:05.1025789+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "winmerge",
+            "Version": "2.16.60.2",
+            "Source": "extras",
+            "Updated": "2026-12-13T17:31:09.2716239+09:00",
+            "Info": ""
+        },
+        {
+            "Name": "zebar",
+            "Version": "3.3.1",
+            "Source": "extras",
+            "Updated": "2026-04-12T11:01:15.8375446+09:00",
+            "Info": ""
+        }
+    ]
 }

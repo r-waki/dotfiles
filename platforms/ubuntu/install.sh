@@ -33,4 +33,4 @@ if [ -n "$missing" ]; then
     printf 'Packages unavailable from configured APT repositories:%s\n' "$missing" >&2
 fi
 
-"$repo/platforms/macos/stow.sh"
+"$repo/platforms/common/stow.sh"
