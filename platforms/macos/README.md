@@ -67,4 +67,4 @@ git config --file "$HOME/.gitconfig_local" user.email "your-email@example.com"
 source ~/.zshrc
 ```
 
-既存のファイルがある場合、リンク処理は上書きせず停止します。必要なファイルを退避してから、`sh platforms/common/stow.sh`を再実行してください。
+既存のファイルがある場合、リンク処理は上書きせず、最後にエラーをまとめて表示します。必要なファイルを退避してから、`sh platforms/common/stow.sh`を再実行してください。
