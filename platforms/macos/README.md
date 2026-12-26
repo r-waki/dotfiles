@@ -33,8 +33,14 @@ git --version
 
 ## 4. リポジトリを取得する
 
+GitHubへSSH公開鍵を登録済みであることを確認します。
+
 ```bash
-git clone https://github.com/r-waki/dotfiles.git "$HOME/dotfiles"
+ssh -T github
+```
+
+```bash
+git clone github:r-waki/dotfiles.git "$HOME/dotfiles"
 cd "$HOME/dotfiles"
 git status
 ```

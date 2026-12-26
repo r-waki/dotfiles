@@ -41,8 +41,14 @@ Gitがすでに使える場合は、この手順を飛ばしてください。�
 
 ## 3. リポジトリを取得する
 
+GitHubへSSH公開鍵を登録済みであることを確認します。
+
 ```powershell
-git clone https://github.com/r-waki/dotfiles.git "$HOME\dotfiles"
+ssh -T github
+```
+
+```powershell
+git clone github:r-waki/dotfiles.git "$HOME\dotfiles"
 Set-Location "$HOME\dotfiles"
 git status
 ```
