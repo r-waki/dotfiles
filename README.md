@@ -1,113 +1,38 @@
 # dotfiles
 
-このリポジトリは、macOS・Windows・Linux のユーザー環境を管理するための設定集です。
-`bash` / `zsh` / `tmux` / `nvim` の設定と、よく使うツール類をひとまとめにしています。
+このリポジトリは、macOS・Windows・Linux のユーザー環境を管理する設定集です。
+シェル、ターミナル、Neovimなどの設定と、よく使うツール類をまとめています。
+
+設定ファイルはリポジトリからホームディレクトリへリンクします。macOSとLinuxではGNU Stow、WindowsではPowerShellを使います。
 
 ## 設計思想
 
 - **設定はすべてコードで管理する**
-  - 手で書き換えるより、リポジトリを更新して再適用する。
+  - 設定ファイルはリポジトリ内で編集する。
 - **設定ファイルはリポジトリから直接リンクする**
   - 初回セットアップ後は、リポジトリ内のファイルを編集すると即時に反映される。
 - **パッケージはOS標準の管理ツールを使う**
-  - macOSはHomebrew、WindowsはScoopで管理する。
+  - macOSはHomebrew、UbuntuはAPT、Arch Linuxはpacman、WindowsはScoopで管理する。
 - **再現性を重視する**
-  - macOSのパッケージは `Brewfile`、Windowsのパッケージは `scoopfile.json` に固定する。
+  - macOSのパッケージは `platforms/macos/Brewfile`、Windowsのパッケージは `platforms/windows/scoopfile.json` に固定する。
 - **必要なものだけを入れる**
   - 各OSのパッケージファイルに記載したものだけを導入する。
 
-## Windows のセットアップ
+## まず覚えること
 
-Windows の通常権限の PowerShell で実行します。WSL の設定には影響しません。
+1. 設定ファイルはリポジトリ内で編集する。
+2. macOSとLinuxの初回セットアップでは、GNU Stowが設定ファイルをホームディレクトリへリンクする。
+3. Windowsの初回セットアップでは、PowerShellが設定ファイルをホームディレクトリへリンクする。
+4. パッケージを変更したときだけ、使用しているOSの導入スクリプトを再実行する。
 
-### 1. Scoop をインストールする
+## OS別のセットアップ
 
-既に Scoop が使える場合は、この手順を飛ばしてください。ネットワーク接続と Windows PowerShell 5.1 または PowerShell が必要です。実行ポリシーを確認します。
+初めて端末を構成するときは、使用するOSのREADMEを上から順に実行してください。各READMEは、Gitがインストールされていない状態から、リポジトリの取得、パッケージの導入、設定ファイルのリンクまでを説明しています。
 
-```powershell
-Get-ExecutionPolicy -List
-```
-
-必要な場合は、現在のユーザーの実行ポリシーを変更します。
-
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-
-組織のポリシーが優先される場合は、管理者に確認してください。次のコマンドはネットワークから Scoop のインストーラーを取得して実行します。詳しくは [Scoop の公式手順](https://github.com/ScoopInstaller/Install#installation)を参照してください。
-
-```powershell
-irm get.scoop.sh | iex
-scoop --version
-```
-
-### 2. Git をインストールする
-
-`git --version` で既存の Git が使えるか確認します。Git がない場合は Scoop でインストールします。
-
-```powershell
-scoop install git
-git --version
-```
-
-認識されない場合は PowerShell を開き直して確認してください。別の方法でインストールした Git が使える場合、置き換える必要はありません。
-
-### 3. dotfiles を取得する
-
-```powershell
-git clone https://github.com/r-waki/dotfiles.git "$HOME\dotfiles"
-Set-Location "$HOME\dotfiles"
-git status
-```
-
-公開リポジトリの HTTPS による clone には、Git のユーザー名・メールアドレスの設定は不要です。`$HOME\dotfiles` が既に存在する場合は、その内容を確認してから操作してください。
-
-### 4. Git のユーザー設定を適用する
-
-まず変更内容を確認し、問題がなければ適用します。
-
-```powershell
-.\win\setup.ps1 -WhatIf
-.\win\setup.ps1
-```
-
-スクリプトは `user.name`、`user.email`、`gpg.format`、`alias.new-branch`、`alias.unstage` を Home Manager の設定と同じ値で Git のグローバル設定に追加します。既に同じ値があれば変更しません。異なる値や複数の値があれば何も変更せず停止します。既存値を確認し、解消してから再実行してください。
-
-```powershell
-git config --global --list --show-origin
-```
-
-リポジトリ単位などの設定がグローバル設定より優先される場合があります。署名形式の設定だけではコミット署名は有効にならず、GPG や署名鍵の準備も行いません。`new-branch` は既存の `branch -b` をそのまま引き継いでいますが、`git branch` に `-b` オプションはないため、利用するには別途修正が必要です。
-
-Git の認証情報や署名鍵はこのスクリプトで管理しません。Kanata のインストールや設定配置も対象外です。設定の配置先は、Windows 側の Kanata の起動方法を確認してから決めてください。
-
-### 5. パッケージをインストールする
-
-Scoopのバケットとパッケージを `scoopfile.json` から導入します。
-
-```powershell
-.\win\install.ps1
-```
-
-### dotfile のリンクを作成する
-
-dotfile はリポジトリ内のファイルを正本とし、初回だけリンクを作成します。以後は `~/dotfiles` 内のファイルを直接編集すれば反映されます。
-
-```powershell
-.\win\link.ps1 -WhatIf
-.\win\link.ps1
-```
-
-既存のファイルがある場合、スクリプトは上書きせず停止します。必要なファイルを退避してから再実行してください。Windows のシンボリックリンク作成には、Windows の開発者モードを有効にするか、管理者権限が必要な場合があります。
-
-## macOS のセットアップ
-
-Homebrewをインストールした後、リポジトリのルートで実行します。
-
-```bash
-brew bundle --file ./Brewfile
-./mac/link.sh
-```
+- [macOS](platforms/macos/README.md)
+- [Ubuntu](platforms/ubuntu/README.md)
+- [Arch Linux](platforms/arch/README.md)
+- [Windows](platforms/windows/README.md)
 
 ## 設定変更を端末へ反映する方法
 
@@ -118,13 +43,18 @@ brew bundle --file ./Brewfile
 - **tmux**: `tmux source-file ~/.tmux.conf`
 - **nvim**: 終了して起動し直す
 
-パッケージを変更した場合は、macOSでは `brew bundle --file ./Brewfile`、Windowsでは `.\win\install.ps1` を再実行します。
+パッケージを変更した場合は、使用しているOSの導入手順を再実行します。
+
+- **macOS**: `brew bundle --file ./platforms/macos/Brewfile`
+- **Ubuntu**: `sh platforms/ubuntu/install.sh`
+- **Arch Linux**: `sh platforms/arch/install.sh`
+- **Windows**: `.\platforms\windows\install.ps1`
 
 `github-copilot-cli` は現在HomebrewとScoopの公式パッケージに含まれていないため、各マニフェストには含めていません。
 
 ## AIエージェント用スキルの導入
 
-スキルの正本はこのリポジトリの `.agents/skills/` に置き、macOSでは `mac/link.sh`、Windowsでは `win/link.ps1` で `~/.agents/skills/` から参照できるようにします。リンク先はリポジトリ内なので、変更はリポジトリで管理され、各エージェントからも同じ内容を参照できます。
+スキルの正本はこのリポジトリの `.agents/skills/` に置きます。macOSとLinuxではOS別セットアップから呼び出すGNU Stow適用処理、Windowsでは `platforms/windows/link.ps1` によって、`~/.agents/skills/` から参照できるようにします。リンク先はリポジトリ内なので、変更はリポジトリで管理され、各エージェントからも同じ内容を参照できます。
 
 配布元から新しいスキルを追加する場合は、Node.js 22.20 以降を用意し、リポジトリのルートで Skills CLI を実行します。`-g` は付けずに実行するとプロジェクトに追加されます。
 
@@ -207,10 +137,12 @@ npx skills list -g
 
 ## このリポジトリの構成
 
-- `Brewfile`: macOSでインストールするHomebrewパッケージ
-- `scoopfile.json`: WindowsでインストールするScoopパッケージ
-- `mac/link.sh`: macOSのdotfileリンク作成
-- `win/link.ps1`: Windowsのdotfileリンク作成
-- `win/install.ps1`: Windowsのパッケージ導入
-- `bash/`, `zsh/`, `tmux/`, `nvim/`: 各設定本体
+- `platforms/macos/`: macOSのパッケージとStow適用
+- `platforms/ubuntu/`: Ubuntuのパッケージ導入
+- `platforms/arch/`: Arch Linuxのパッケージ導入
+- `platforms/windows/`: Windowsのパッケージとリンク処理
+- `home/`: GNU Stow用の各設定パッケージ
+- `config/kanata/`: Kanataの設定、生成物、変換処理、テスト
+- `config/kanata/scripts/`: Kanata設定の変換スクリプト
+- `config/kanata/tests/`: Kanata変換スクリプトのテスト
 - `.agents/skills/`: Skills CLIで導入できるAIエージェント用スキル

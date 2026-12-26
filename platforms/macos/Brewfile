@@ -1,4 +1,5 @@
 brew "curl"
+brew "stow"
 brew "tmux"
 brew "git"
 brew "tig"

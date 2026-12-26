@@ -150,17 +150,17 @@ Space を長押ししている間に使います。移動キーは押してい�
 
 ## keymap-drawerでの可視化
 
-[変換スクリプト](../../scripts/kanata_to_qmk.py)は、このリポジトリの `defsrc` に対応した79キーのJIS配列を対象に、標準ライブラリのみで次のファイルを生成します。次のコマンドはリポジトリのルートから実行してください。
+[変換スクリプト](scripts/kanata_to_qmk.py)は、このリポジトリの `defsrc` に対応した79キーのJIS配列を対象に、標準ライブラリのみで次のファイルを生成します。次のコマンドはリポジトリのルートから実行してください。
 
 ```sh
-python3 scripts/kanata_to_qmk.py
+python3 config/kanata/scripts/kanata_to_qmk.py
 ```
 
 - [kanata-keymap.json](./kanata-keymap.json): QMK形式のレイヤー定義
 - [kanata-layout.json](./kanata-layout.json): JIS物理配列の位置・幅を示すQMK形式のレイアウト定義
 - [kanata-combos.yaml](./kanata-combos.yaml): 同時押しを図に追加するためのYAML断片
 
-Kanata設定を変更したら、同じコマンドで3ファイルを再生成してください。入力ファイルと出力先を変えたい場合は、`python3 scripts/kanata_to_qmk.py --help` を参照してください。対応していないキーやアクション、想定外の `defsrc` はエラーになります。
+Kanata設定を変更したら、同じコマンドで3ファイルを再生成してください。入力ファイルと出力先を変えたい場合は、`python3 config/kanata/scripts/kanata_to_qmk.py --help` を参照してください。対応していないキーやアクション、想定外の `defsrc` はエラーになります。
 
 ### サイトでの表示
 

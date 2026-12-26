@@ -5,7 +5,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.kanata_to_qmk import (
+SCRIPT_DIR = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPT_DIR))
+
+from kanata_to_qmk import (
     ConversionError,
     ROOT,
     SOURCE_KEYS,
@@ -71,7 +74,7 @@ class KanataToQmkTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
             command = [
-                sys.executable, str(ROOT / "scripts/kanata_to_qmk.py"),
+                sys.executable, str(ROOT / "config/kanata/scripts/kanata_to_qmk.py"),
                 "--keymap", str(path / "keymap.json"),
                 "--layout", str(path / "layout.json"),
                 "--combos", str(path / "combos.yaml"),
@@ -86,12 +89,11 @@ class KanataToQmkTests(unittest.TestCase):
     def test_default_paths_use_kanata_directory(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            script_dir = root / "scripts"
+            script_dir = root / "config" / "kanata" / "scripts"
             kanata_dir = root / "config" / "kanata"
-            script_dir.mkdir()
-            kanata_dir.mkdir(parents=True)
+            script_dir.mkdir(parents=True)
             script = script_dir / "kanata_to_qmk.py"
-            script.write_bytes((ROOT / "scripts/kanata_to_qmk.py").read_bytes())
+            script.write_bytes((ROOT / "config/kanata/scripts/kanata_to_qmk.py").read_bytes())
             (kanata_dir / "kanata-jis.kbd").write_text(self.text, encoding="utf-8")
             subprocess.run([sys.executable, str(script)], cwd="/", capture_output=True, text=True, check=True)
             self.assertEqual(json.loads((kanata_dir / "kanata-keymap.json").read_text()), self.keymap)

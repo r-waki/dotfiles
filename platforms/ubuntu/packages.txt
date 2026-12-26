@@ -1,0 +1,15 @@
+curl
+stow
+tmux
+git
+tig
+fd-find
+fzf
+neovim
+gcc
+ripgrep
+zsh
+starship
+nodejs
+npm
+zellij

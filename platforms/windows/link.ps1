@@ -7,15 +7,15 @@ if ($env:OS -ne 'Windows_NT') {
     throw 'Run this script in PowerShell on Windows, not in WSL.'
 }
 
-$repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 
 $links = @(
-    @{ RelativePath = '.bashrc'; Source = 'bash\bashrc' }
-    @{ RelativePath = '.bash_aliases'; Source = 'bash\bash_aliases' }
-    @{ RelativePath = '.zshrc'; Source = 'zsh\zshrc' }
-    @{ RelativePath = '.tmux.conf'; Source = 'tmux\tmux.conf' }
-    @{ RelativePath = '.config\starship.toml'; Source = 'zsh\starship.toml' }
-    @{ RelativePath = '.config\nvim'; Source = 'nvim' }
+    @{ RelativePath = '.bashrc'; Source = 'home\shell\.bashrc' }
+    @{ RelativePath = '.bash_aliases'; Source = 'home\shell\.bash_aliases' }
+    @{ RelativePath = '.zshrc'; Source = 'home\shell\.zshrc' }
+    @{ RelativePath = '.tmux.conf'; Source = 'home\terminal\.tmux.conf' }
+    @{ RelativePath = '.config\starship.toml'; Source = 'home\terminal\.config\starship.toml' }
+    @{ RelativePath = '.config\nvim'; Source = 'home\nvim\.config\nvim' }
     @{ RelativePath = '.agents\skills'; Source = '.agents\skills' }
 )
 

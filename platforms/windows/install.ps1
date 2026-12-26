@@ -5,7 +5,7 @@ if ($env:OS -ne 'Windows_NT') {
 }
 
 $scoop = Get-Command scoop -ErrorAction Stop
-$manifestPath = Join-Path $PSScriptRoot '..\scoopfile.json'
+$manifestPath = Join-Path $PSScriptRoot 'scoopfile.json'
 $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
 
 foreach ($bucket in $manifest.buckets) {

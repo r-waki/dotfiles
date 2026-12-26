@@ -1,0 +1,59 @@
+# macOSのセットアップ
+
+macOSを新しい端末にセットアップする手順です。Gitがインストールされていない状態から始めます。
+
+## 前提
+
+- インターネットに接続できること
+- macOSの管理者パスワードを入力できること
+- dotfilesを配置する場所を決めていること(以下では`~/dotfiles`を使います)
+
+## 1. Command Line Toolsを用意する
+
+未導入の場合は、次のコマンドを実行して画面の指示に従います。すでに導入済みの場合は、そのまま次へ進みます。
+
+```bash
+xcode-select --install
+```
+
+## 2. Homebrewをインストールする
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+インストール後、表示された指示に従ってHomebrewを`PATH`に追加します。`brew --version`が実行できることを確認してください。
+
+## 3. Gitをインストールする
+
+```bash
+brew install git
+git --version
+```
+
+## 4. リポジトリを取得する
+
+```bash
+git clone https://github.com/r-waki/dotfiles.git "$HOME/dotfiles"
+cd "$HOME/dotfiles"
+git status
+```
+
+## 5. パッケージと設定を導入する
+
+```bash
+brew bundle --file ./platforms/macos/Brewfile
+sh platforms/macos/stow.sh
+```
+
+`Brewfile`にはHomebrewで導入するパッケージとGNU Stowを定義しています。Stowは設定ファイルをホームディレクトリへリンクします。
+
+## 6. 反映を確認する
+
+新しいシェルを開くか、設定を読み込み直します。
+
+```bash
+source ~/.zshrc
+```
+
+既存のファイルがある場合、リンク処理は上書きせず停止します。必要なファイルを退避してから、`sh platforms/macos/stow.sh`を再実行してください。

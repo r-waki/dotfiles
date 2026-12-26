@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 KANATA_DIR = ROOT / "config" / "kanata"
 SOURCE_ROWS = [
     "esc f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12",
