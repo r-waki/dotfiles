@@ -1,18 +1,20 @@
 # dotfiles
 
-このリポジトリは、Nix / Home Manager と Windows のユーザー環境を管理するための設定集です。
+このリポジトリは、macOS・Windows・Linux のユーザー環境を管理するための設定集です。
 `bash` / `zsh` / `tmux` / `nvim` の設定と、よく使うツール類をひとまとめにしています。
 
 ## 設計思想
 
 - **設定はすべてコードで管理する**
   - 手で書き換えるより、リポジトリを更新して再適用する。
-- **WSL・macOS の設定は Home Manager で管理する**
-  - シェル設定、dotfiles、パッケージを `nix/modules/home` に集約する。
+- **設定ファイルはリポジトリから直接リンクする**
+  - 初回セットアップ後は、リポジトリ内のファイルを編集すると即時に反映される。
+- **パッケージはOS標準の管理ツールを使う**
+  - macOSはHomebrew、WindowsはScoopで管理する。
 - **再現性を重視する**
-  - `flake.nix` で `nixpkgs` と `home-manager` の組み合わせを固定する。
+  - macOSのパッケージは `Brewfile`、Windowsのパッケージは `scoopfile.json` に固定する。
 - **必要なものだけを入れる**
-  - `home.packages` に入れたものだけを端末から使えるようにする。
+  - 各OSのパッケージファイルに記載したものだけを導入する。
 
 ## Windows のセットアップ
 
@@ -79,56 +81,50 @@ git config --global --list --show-origin
 
 Git の認証情報や署名鍵はこのスクリプトで管理しません。Kanata のインストールや設定配置も対象外です。設定の配置先は、Windows 側の Kanata の起動方法を確認してから決めてください。
 
-## 新規端末での Nix / Home Manager 導入
+### 5. パッケージをインストールする
 
-このリポジトリは `flake` を使うので、Nix では `nix-command` と home-manager switch -b backup --flake .`flakes` を有効にしてください。
+Scoopのバケットとパッケージを `scoopfile.json` から導入します。
 
-```bash
-sh <(curl -L https://nixos.org/nix/install) --daemon
-mkdir -p ~/.config/nix
-printf 'experimental-features = nix-command flakes\n' >> ~/.config/nix/nix.conf
+```powershell
+.\win\install.ps1
 ```
 
-インストール直後は、新しいシェルを開くか次を実行して Nix を PATH に通します。
+### dotfile のリンクを作成する
 
-```bash
-. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+dotfile はリポジトリ内のファイルを正本とし、初回だけリンクを作成します。以後は `~/dotfiles` 内のファイルを直接編集すれば反映されます。
+
+```powershell
+.\win\link.ps1 -WhatIf
+.\win\link.ps1
 ```
 
-その後、このリポジトリを clone します。初回は `home-manager` コマンドがまだ存在しないため、`nix run` 経由で適用します。
+既存のファイルがある場合、スクリプトは上書きせず停止します。必要なファイルを退避してから再実行してください。Windows のシンボリックリンク作成には、Windows の開発者モードを有効にするか、管理者権限が必要な場合があります。
+
+## macOS のセットアップ
+
+Homebrewをインストールした後、リポジトリのルートで実行します。
 
 ```bash
-git clone <このリポジトリのURL> ~/dotfiles
-cd ~/dotfiles
-nix run home-manager/master -- switch -b backup --flake .#r-waki@x86_64-linux
+brew bundle --file ./Brewfile
+./mac/link.sh
 ```
-
-適用後は `home-manager` コマンドが使えるようになります。
-
-設定名は `r-waki@<system>` 形式です。`flake.nix` は `x86_64-linux`(WSL2 や Intel/AMD の Linux)と `aarch64-darwin`(Apple Silicon の macOS)を対象にしています。macOS では `.#r-waki@aarch64-darwin` を指定してください。
 
 ## 設定変更を端末へ反映する方法
 
-1. 設定ファイルを編集する
-2. 反映する
-
-```bash
-cd ~/dotfiles
-home-manager switch -b backup --flake .#r-waki@x86_64-linux
-```
-
-3. 端末側で再読み込みする
+設定ファイルはリポジトリから直接リンクされているため、編集後に適用コマンドを実行する必要はありません。シェルやtmuxを再読み込みします。
 
 - **bash**: `source ~/.bashrc`
 - **zsh**: `source ~/.zshrc`
 - **tmux**: `tmux source-file ~/.tmux.conf`
 - **nvim**: 終了して起動し直す
 
-`home.packages` を変えた場合は、`switch` 後に新しいシェルを開くと PATH も反映されやすいです。
+パッケージを変更した場合は、macOSでは `brew bundle --file ./Brewfile`、Windowsでは `.\win\install.ps1` を再実行します。
+
+`github-copilot-cli` は現在HomebrewとScoopの公式パッケージに含まれていないため、各マニフェストには含めていません。
 
 ## AIエージェント用スキルの導入
 
-スキルの正本はこのリポジトリの `.agents/skills/` に置き、Home Manager で `~/.agents/skills/` から参照できるようにします。`nix/modules/home/dotfiles.nix` が各スキルへのシンボリックリンクを作るため、新しいスキルを追加した後に Home Manager を適用してください。リンク先はリポジトリ内なので、変更はリポジトリで管理され、各エージェントからも同じ内容を参照できます。
+スキルの正本はこのリポジトリの `.agents/skills/` に置き、macOSでは `mac/link.sh`、Windowsでは `win/link.ps1` で `~/.agents/skills/` から参照できるようにします。リンク先はリポジトリ内なので、変更はリポジトリで管理され、各エージェントからも同じ内容を参照できます。
 
 配布元から新しいスキルを追加する場合は、Node.js 22.20 以降を用意し、リポジトリのルートで Skills CLI を実行します。`-g` は付けずに実行するとプロジェクトに追加されます。
 
@@ -139,13 +135,7 @@ npx skills add <配布元> --skill <スキル名>
 
 すでに `npx skills add ... -g` で端末のグローバル領域に追加したスキルを管理する場合は、そのスキルのフォルダー全体を `.agents/skills/<スキル名>/` に移動してください。`SKILL.md` だけでなく `scripts/` や `references/` などの関連ファイルも含めます。移動元がほかのエージェントから参照されている場合があるため、移動前にパスを確認し、以後はリポジトリ側を編集してください。グローバル導入しただけでは、このリポジトリには反映されません。
 
-新しいスキルを追加したら README の「管理しているスキル」にも記載し、Home Manager を適用します。
-
-```bash
-home-manager switch -b backup --flake .#r-waki@x86_64-linux
-```
-
-macOS では flake の指定を `.#r-waki@aarch64-darwin` にしてください。適用後、スキルは `~/.agents/skills/<スキル名>` から使えます。以前に同じ名前のスキルをグローバル導入している場合、リンク先が競合することがあります。適用前に既存の `~/.agents/skills/<スキル名>` を確認し、必要な内容を退避してから適用してください。
+新しいスキルを追加したら、リンク先が未作成の端末でリンクスクリプトを再実行してください。以前に同じ名前のスキルをグローバル導入している場合、リンク先が競合することがあります。適用前に既存の `~/.agents/skills` を確認し、必要な内容を退避してから実行してください。
 
 登録状況は Skills CLI でも確認できます。
 
@@ -217,9 +207,10 @@ npx skills list -g
 
 ## このリポジトリの構成
 
-- `flake.nix`: Home Manager の入口
-- `nix/modules/home/default.nix`: Home Manager の共通設定
-- `nix/modules/home/dotfiles.nix`: dotfiles のリンク設定
-- `nix/modules/home/packages.nix`: インストールするパッケージ
+- `Brewfile`: macOSでインストールするHomebrewパッケージ
+- `scoopfile.json`: WindowsでインストールするScoopパッケージ
+- `mac/link.sh`: macOSのdotfileリンク作成
+- `win/link.ps1`: Windowsのdotfileリンク作成
+- `win/install.ps1`: Windowsのパッケージ導入
 - `bash/`, `zsh/`, `tmux/`, `nvim/`: 各設定本体
 - `.agents/skills/`: Skills CLIで導入できるAIエージェント用スキル

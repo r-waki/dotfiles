@@ -1,0 +1,21 @@
+{
+  "apps": [
+    "curl",
+    "git",
+    "tig",
+    "fd",
+    "fzf",
+    "vscode",
+    "neovim",
+    "gcc",
+    "ripgrep",
+    "zsh",
+    "starship",
+    "nodejs",
+    "zellij"
+  ],
+  "buckets": [
+    "main",
+    "extras"
+  ]
+}
