@@ -25,6 +25,19 @@
 3. Windowsの初回セットアップでは、PowerShellが設定ファイルをホームディレクトリへリンクする。
 4. パッケージを変更したときだけ、使用しているOSの導入スクリプトを再実行する。
 
+## ghqの使い方
+
+リモートリポジトリは `~/ghq` 配下で管理します。ghqはリモートURLに合わせて、`github.com/組織名/リポジトリ名`の形式で配置します。
+
+```bash
+ghq get https://github.com/OWNER/REPOSITORY
+ghq list
+ghq list -p
+ghq get -u https://github.com/OWNER/REPOSITORY
+```
+
+`fzf`がインストールされている環境では、`fghq`でリポジトリを選んで移動できます。設定を反映するには、bashまたはzshで`source ~/.bashrc`または`source ~/.zshrc`を実行し、PowerShellでは新しいセッションを起動してください。
+
 ## OS別のセットアップ
 
 初めて端末を構成するときは、使用するOSのREADMEを上から順に実行してください。各READMEは、Gitがインストールされていない状態から、リポジトリの取得、パッケージの導入、設定ファイルのリンクまでを説明しています。

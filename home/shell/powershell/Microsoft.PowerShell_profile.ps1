@@ -2,6 +2,10 @@ Import-Module posh-git -ErrorAction Stop
 oh-my-posh init pwsh | Invoke-Expression
 Set-Alias -Name ll -Value Get-ChildItem
 
+if (Test-Path -LiteralPath 'D:\') {
+    $env:GHQ_ROOT = 'D:\ghq'
+}
+
 function fzf-select {
     param(
         [Parameter(ValueFromPipeline = $true)]
@@ -31,6 +35,15 @@ function fzf-switch-branch {
 }
 
 Set-Alias -Name fbr -Value fzf-switch-branch
+
+function fghq-cd {
+    $repository = ghq list -p | fzf-select
+    if ($LASTEXITCODE -eq 0 -and $repository) {
+        Set-Location -LiteralPath $repository
+    }
+}
+
+Set-Alias -Name fghq -Value fghq-cd
 
 function which {
     param(

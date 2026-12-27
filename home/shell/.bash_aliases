@@ -29,6 +29,15 @@ alias gcm='git commit'
 alias gps='git push'
 alias gpl='git pull'
 
+if command -v ghq >/dev/null 2>&1 && command -v fzf >/dev/null 2>&1; then
+  fghq-cd() {
+    local repository
+    repository=$(ghq list -p | fzf --height 40% --reverse) || return
+    [ -n "$repository" ] && cd -- "$repository"
+  }
+  alias fghq='fghq-cd'
+fi
+
 alias d='docker'
 alias dp='docker ps'
 alias dc='docker compose'

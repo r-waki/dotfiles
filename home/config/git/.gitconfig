@@ -1,6 +1,9 @@
 [include]
     path = ~/.gitconfig_local
 
+[ghq]
+    root = ~/ghq
+
 [gpg]
     format = openpgp
 
