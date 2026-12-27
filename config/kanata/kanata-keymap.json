@@ -67,7 +67,7 @@
       "KC_M",
       "KC_COMM",
       "KC_DOT",
-      "KC_SLSH",
+      "MT(MOD_RSFT,KC_SLSH)",
       "KC_INT1",
       "KC_RSFT",
       "KC_LCTL",

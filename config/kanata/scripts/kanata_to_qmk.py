@@ -201,6 +201,9 @@ def convert(text):
                     raise ConversionError(f"unsupported tap-hold multi action: {hold}")
                 warnings.add("Alt+layer holds are shown as layer-taps; the held Alt is not represented")
                 hold = hold[2]
+            if hold == "rsft":
+                warnings.add("right-shift tap-holds are shown as QMK mod-taps")
+                return f"MT(MOD_RSFT,{tap})"
             if not isinstance(hold, list) or len(hold) != 2 or hold[0] != "layer-while-held":
                 raise ConversionError(f"unsupported tap-hold action: {value}")
             target = hold[1]

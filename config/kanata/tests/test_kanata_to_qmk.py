@@ -39,6 +39,7 @@ class KanataToQmkTests(unittest.TestCase):
         shift = self.names.index("shift_cmd")
         self.assertEqual(self.key("base", "muhenkan"), f"LT({shift},KC_INT5)")
         self.assertEqual(self.key("base", "henkan"), f"LT({shift},KC_INT4)")
+        self.assertEqual(self.key("base", "/"), "MT(MOD_RSFT,KC_SLSH)")
         self.assertEqual(self.key("shift_cmd", "h"), "S(KC_LEFT)")
         self.assertEqual(self.key("ctrl_shift_cmd", "h"), "C(S(KC_LEFT))")
         self.assertEqual(self.key("symbols", "c"), "S(KC_INT1)")

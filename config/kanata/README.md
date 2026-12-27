@@ -2,6 +2,29 @@
 
 [kanata-jis.kbd](./kanata-jis.kbd) は、コンパクトな JIS 配列をベースに、ホームポジションの長押しや同時押しで操作レイヤーを切り替える Kanata 設定です。設定ファイルを正として、この README では各レイヤーの動作を説明します。
 
+## 配置後の起動
+
+dotfiles を配置した後、リポジトリのルートで次のコマンドを実行します。
+
+### Windows (PowerShell)
+
+Scoop で導入した Kanata を起動します。管理者権限の PowerShell が必要です。
+
+```powershell
+kanata --cfg "$HOME\dotfiles\config\kanata\kanata-jis.kbd"
+```
+
+### macOS
+
+先に Karabiner-Elements を起動してから、リポジトリに含まれる Apple Silicon 用 Kanata を起動します。
+
+```bash
+open -a "Karabiner-Elements"
+sudo "$HOME/dotfiles/config/kanata/kanata_macos_arm64" --cfg "$HOME/dotfiles/config/kanata/kanata-jis.kbd"
+```
+
+初回起動時は、Karabiner-Elements と Kanata に求められる入力監視・アクセシビリティ権限を許可してください。
+
 ## 基本動作
 
 - `defsrc` は、物理キーボード上のキーを定義しています。テンキーとナビゲーションクラスターは含みません。
@@ -33,6 +56,8 @@
 ### `base` — 通常入力
 
 通常の JIS 配列で入力します。上記のキーを長押し、または同時押しすると各レイヤーに切り替わります。Caps Lock、左 Ctrl などは、このレイヤーでは別のキーに置き換えていません。
+
+`/` はタップで `/`、ホールドで右 Shift (`RShift`) になります。
 
 ### `cmd1` — 移動・ウィンドウ操作
 
