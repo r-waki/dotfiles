@@ -149,7 +149,7 @@ sudo "$HOME/dotfiles/config/kanata/kanata_macos_arm64" --cfg "$HOME/dotfiles/con
 | --- | --- |
 | `7` / `8` | `rbrc` / `bksl` |
 | `q` / `w` / `e` | `S-lbrc` / `S-comm` / `S-.` |
-| `r` / `t` / `y` / `u` | `-` / `S-yen` / `S-4` / `S-8` |
+| `r` / `t` / `y` / `u` | `-` / `S-yen` / `S-4` / `S-lbrc` |
 | `i` / `o` / `p` | `S-rbrc` / `S-bksl` / Delete |
 | `[` | `lbrc` |
 | `a` / `s` / `d` / `f` | `S-1` / `S-apo` / `/` / `S--` |

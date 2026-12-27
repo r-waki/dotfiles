@@ -604,7 +604,7 @@
       "KC_MINS",
       "S(KC_INT3)",
       "S(KC_4)",
-      "S(KC_8)",
+      "S(KC_LBRC)",
       "S(KC_RBRC)",
       "S(KC_BSLS)",
       "KC_DEL",

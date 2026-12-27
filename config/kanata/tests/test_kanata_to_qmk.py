@@ -43,6 +43,7 @@ class KanataToQmkTests(unittest.TestCase):
         self.assertEqual(self.key("shift_cmd", "h"), "S(KC_LEFT)")
         self.assertEqual(self.key("ctrl_shift_cmd", "h"), "C(S(KC_LEFT))")
         self.assertEqual(self.key("symbols", "c"), "S(KC_INT1)")
+        self.assertEqual(self.key("symbols", "u"), "S(KC_LBRC)")
         self.assertEqual(self.key("ctrl_cmd", "comm"), "C(KC_PPLS)")
         self.assertEqual(self.key("cmd1", "f1"), "KC_TRNS")
 

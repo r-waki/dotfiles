@@ -125,7 +125,7 @@
 (deflayer symbols
 	_  _  _  _  _  _  _  _  _  _  _  _  _
 	_  _  _  _  _  _  _  rbrc  bksl  _  _  _  _  _  _
-	_  S-lbrc  S-comm  S-.  -  S-yen  S-4  S-8  S-rbrc  S-bksl  del  lbrc  _  _
+	_  S-lbrc  S-comm  S-.  -  S-yen  S-4  S-lbrc  S-rbrc  S-bksl  del  lbrc  _  _
 	_  S-1  S-apo  /  S--  S-6  S-3  S-8  S-9  S-2  S-7  apo  _
 	_  S-=  S-scln  S-ro S-/   S-5  lbrc  apo  _  _  _  _  _
 	_  _  _  _  _  _  _  _  _  _  _
